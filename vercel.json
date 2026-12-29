@@ -10,6 +10,13 @@
   },
   "headers": [
     {
+      "source": "/downloads/:file.apk",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+        { "key": "Content-Disposition", "value": "attachment" }
+      ]
+    },
+    {
       "source": "/admin/:path*",
       "headers": [
         { "key": "Cache-Control", "value": "private, no-store" },

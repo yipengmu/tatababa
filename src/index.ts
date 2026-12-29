@@ -82,18 +82,30 @@ app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
 
+const sheepDownload = "/downloads/newyear-sheep-0.9.2-debug.apk";
+app.use((request, response, next) => {
+  if (request.path === sheepDownload) response.attachment(path.basename(sheepDownload));
+  next();
+});
+
 // Vercel serves public/** from its CDN. This middleware keeps local development identical.
 app.use(express.static(path.join(projectRoot, "public"), { maxAge: "1h", etag: true }));
 
-app.get("/", async (_request, response) => {
+app.get(["/", "/newyear-sheep"], async (request, response) => {
   const content = await getSiteContent();
+  const sheep = content.entries.find(item => item.id === "newyear-sheep" && item.status === "published");
+  const productPage = request.path !== "/";
+  if (productPage && !sheep) return response.status(404).send("产品暂未发布");
+  const origin = trustedPublicOrigin();
   response.render("home", {
     content,
-    pageTitle: "塔塔爸爸.ai｜AI 时代的工作、育儿与生活实践",
-    pageDescription:
-      "一个技术人、产品实践者和父亲，分享 AI 时代的职场转型、育儿共创、生活思考与独立作品。",
-    canonicalUrl: trustedPublicOrigin(),
-    socialImageUrl: `${trustedPublicOrigin()}/og.png`
+    sheep,
+    sheepDownload,
+    productPage,
+    pageTitle: productPage ? "新年小羊｜塔塔爸爸的羊年贺卡相机" : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
+    pageDescription: productPage ? sheep?.summary : content.profile.intro,
+    canonicalUrl: productPage ? `${origin}/newyear-sheep` : origin,
+    socialImageUrl: `${origin}/assets/${productPage ? "sheep-icon" : "family-studio"}.webp`
   });
 });
 

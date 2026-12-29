@@ -4,400 +4,157 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="<%= pageDescription %>" />
-    <meta name="theme-color" content="#f4f1e9" />
+    <meta name="theme-color" content="#faf8f1" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="<%= pageTitle %>" />
     <meta property="og:description" content="<%= pageDescription %>" />
     <meta property="og:url" content="<%= canonicalUrl %>" />
     <meta property="og:image" content="<%= socialImageUrl %>" />
-    <meta property="og:image:width" content="1731" />
-    <meta property="og:image:height" content="909" />
-    <meta property="og:image:alt" content="塔塔爸爸.ai：在 AI 时代，认真做一个人" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="<%= pageTitle %>" />
-    <meta name="twitter:description" content="<%= pageDescription %>" />
-    <meta name="twitter:image" content="<%= socialImageUrl %>" />
     <link rel="canonical" href="<%= canonicalUrl %>" />
+    <link rel="icon" href="/assets/<%= productPage ? 'sheep-icon.webp' : 'tata-dog.png' %>" />
     <title><%= pageTitle %></title>
-    <link rel="stylesheet" href="/styles/site.css" />
-    <script src="/scripts/site.js" defer></script>
+    <link rel="preload" href="/assets/headline.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/site.css?v=studio" />
+    <script src="/scripts/site.js?v=studio" defer></script>
   </head>
-  <body>
+  <body id="top">
     <%
-      const heroVideoChannel = content.channels.find(function(channel) { return channel.id === "video"; });
-      const heroWechatChannel = content.channels.find(function(channel) { return channel.id === "wechat"; });
-      const heroChannels = [heroVideoChannel, heroWechatChannel].filter(Boolean);
+      const {profile, entries, channels} = content;
+      const available = entries.filter(item => item.status !== 'draft').sort((a,b) => a.order-b.order);
+      const products = available.filter(item => item.kind === 'product' && item.id !== 'newyear-sheep');
+      const games = available.filter(item => item.kind === 'game');
+      const writings = available.filter(item => !['game','product'].includes(item.kind)
+        && item.id !== 'career-promotion-album');
+      const channel = id => channels.find(item => item.id === id);
+      const home = productPage ? '/' : '';
     %>
-    <a class="skip-link" href="#main">跳到主要内容</a>
-    <div class="noise" aria-hidden="true"></div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
-
-    <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="塔塔爸爸.ai 首页">
-        <span class="brand-avatar" aria-hidden="true">
-          <img src="/assets/wechat-official-qr.jpg" alt="" />
-        </span>
-        <span><%= content.profile.brand %></span>
+    <a class="skip" href="#main">跳到主要内容</a>
+    <header class="mast wrap">
+      <a class="brand" href="<%= home || '#top' %>">
+        <img src="/assets/tata-dog.png" alt="" width="42" height="42">
+        <%= profile.brand %>
       </a>
-      <nav class="main-nav" aria-label="主导航">
-        <% content.topics.forEach(function(topic) { %>
-          <a href="#<%= topic.id %>"><%= topic.shortTitle %></a>
-        <% }) %>
+      <nav aria-label="主导航">
+        <a href="<%= home %>#products">我的产品</a>
+        <a href="<%= home %>#parenting-detail">亲子游戏</a>
+        <a href="<%= home %>#career-detail">职场手记</a>
+        <a href="<%= home %>#life-detail">生活随笔</a>
       </nav>
-      <a class="header-cta" href="#topics">开始阅读 <span aria-hidden="true">↘</span></a>
     </header>
-
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="orbit orbit-one" aria-hidden="true"></div>
-        <div class="orbit orbit-two" aria-hidden="true"></div>
-
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span><%= content.profile.eyebrow %></p>
-          <h1 id="hero-title">
-            <%= content.profile.headline %><br />
-            <em><%= content.profile.headlineAccent %></em>
-          </h1>
-          <p class="hero-intro"><%= content.profile.intro %></p>
-          <div class="identity-tags" aria-label="身份标签">
-            <% content.profile.identityTags.forEach(function(tag) { %>
-              <span><%= tag %></span>
-            <% }) %>
-          </div>
-          <div class="hero-index-grid" aria-label="内容索引">
-            <div>
-              <strong>03</strong>
-              <span>长期专题</span>
-            </div>
-            <div>
-              <strong><%= content.entries.filter(function(item) { return item.status !== "draft"; }).length %></strong>
-              <span>已发布记录</span>
-            </div>
-            <div>
-              <strong>∞</strong>
-              <span>持续更新</span>
+      <% if (!productPage) { %>
+        <section class="intro wrap">
+          <div class="intro-text">
+            <h1><%= profile.headline %><br><span><%= profile.headlineAccent %></span></h1>
+            <p><%= profile.intro %></p>
+            <div class="follow">
+              <% if (channel('wechat')) { %>
+                <button data-channel="wechat" type="button">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3C4.55 3 1 5.9 1 9.5c0 2.04 1.15 3.8 3 5.03l-.83 2.82 3.07-1.78c.88.24 1.8.38 2.76.38.1 0 .2 0 .3-.02a6 6 0 0 1-.22-1.58c0-3.61 3.4-6.52 7.58-6.52h.1C15.83 5.03 12.75 3 9 3ZM6 9a1.1 1.1 0 1 1 0-2.2A1.1 1.1 0 0 1 6 9Zm5.6 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 1 1 0 2.2Z" fill-rule="evenodd"/><path d="M23 14.35c0-3-2.85-5.37-6.4-5.37s-6.4 2.37-6.4 5.37 2.85 5.37 6.4 5.37c.79 0 1.62-.13 2.31-.34l2.43 1.41-.64-2.28c1.43-.99 2.3-2.47 2.3-4.16Zm-8.6-.68a.94.94 0 1 1 0-1.88.94.94 0 1 1 0 1.88Zm4.54 0a.94.94 0 1 1 0-1.88.94.94 0 1 1 0 1.88Z" fill-rule="evenodd"/></svg>
+                  公众号
+                </button>
+              <% } %>
+              <% if (channel('video')) { %>
+                <button data-channel="video" type="button">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="5"/><path fill="currentColor" stroke="none" d="M10 8.1 16 12l-6 3.9Z"/></svg>
+                  视频号
+                </button>
+              <% } %>
             </div>
           </div>
+          <img class="family" src="/assets/family-studio.webp" fetchpriority="high" width="1402" height="1122" alt="爸爸和两个儿子在桌边折纸飞机、画恐龙，卷毛小狗趴在一旁">
+        </section>
+        <div class="wrap" id="topics">
+          <section id="products" aria-labelledby="products-title">
+            <h2 class="chapter" id="products-title">我的产品</h2>
+            <% if (sheep) { %><%- include('sheep') %><% } %>
+            <div class="catalogue">
+              <% products.forEach(item => { %>
+                <article>
+                  <% if (item.cover) { %><img src="<%= item.cover %>" alt="" loading="lazy"><% } else { %><span class="book" aria-hidden="true">道</span><% } %>
+                  <div><h3><%= item.title %></h3>
+                  <p><%= item.summary %></p>
+                  <% if (item.href) { %><a href="<%= item.href %>" class="line"><%= item.actionLabel %></a><% } %></div>
+                </article>
+              <% }) %>
+            </div>
+          </section>
         </div>
-
-        <aside class="identity-card" aria-label="塔塔爸爸二维码名片">
-          <div class="card-topline">
-            <span>CONNECT / 001</span>
-            <span class="live-dot">扫码关注</span>
-          </div>
-          <div class="portrait-wrap hero-qr-stage">
-            <div class="portrait-glow" aria-hidden="true"></div>
-            <div class="hero-qr-display" aria-label="当前显示视频号二维码">
-              <% heroChannels.forEach(function(channel) { %>
-                <span
-                  class="hero-qr-frame hero-qr-frame-<%= channel.id %><%= channel.id === "video" ? " is-active" : "" %>"
-                  data-hero-qr-channel="<%= channel.id %>"
-                  <%= channel.id === "video" ? "" : "hidden" %>
-                >
-                  <img src="<%= channel.qrImage %>" alt="<%= channel.handle %> <%= channel.platform %>二维码" />
-                </span>
+        <section id="parenting-detail" class="games">
+          <div class="wrap" id="parenting">
+            <h2 class="chapter">亲子游戏</h2>
+            <div class="game-list">
+              <% games.forEach(item => { %>
+                <article>
+                  <% if (item.cover) { %><img src="<%= item.cover %>" loading="lazy" alt=""><% } %>
+                  <h3><%= item.title %></h3>
+                  <p><%= item.summary %></p>
+                  <% if (item.href) { %><a class="line" href="<%= item.href %>"><%= item.actionLabel %></a><% } %>
+                </article>
               <% }) %>
             </div>
           </div>
-          <div class="hero-qr-footer">
-            <div class="hero-qr-copy" aria-live="polite">
-              <% heroChannels.forEach(function(channel) { %>
-                <div data-hero-qr-copy="<%= channel.id %>" <%= channel.id === "video" ? "" : "hidden" %>>
-                  <small><%= channel.platform %></small>
-                  <strong><%= channel.handle %></strong>
-                </div>
-              <% }) %>
-            </div>
-            <button class="hero-qr-toggle" type="button" data-hero-qr-toggle aria-label="切换到公众号二维码">
-              <span aria-hidden="true">↔</span>
-              <span data-hero-qr-toggle-label>切换公众号</span>
-            </button>
-          </div>
-        </aside>
-
-        <div class="hero-index" aria-label="网站主题概览">
-        </div>
-      </section>
-
-      <section class="topic-overview" id="topics" aria-labelledby="topic-title">
-        <header class="section-heading reveal">
-          <p>THREE LENSES</p>
-          <h2 id="topic-title">我们这群人，<br /><em>How to be good</em></h2>
-        </header>
-
-        <div class="topic-grid">
-          <% content.topics.forEach(function(topic) { %>
-            <a
-              class="topic-card reveal"
-              id="<%= topic.id %>"
-              href="#<%= topic.id %>-detail"
-              style="--topic-accent: <%= topic.accent %>"
-            >
-              <div class="topic-card-head">
-                <span><%= topic.number %></span>
-                <small><%= topic.note %></small>
-              </div>
-              <div class="topic-mark" aria-hidden="true">
-                <i></i><i></i><i></i>
-              </div>
-              <h3><%= topic.title %></h3>
-              <p><%= topic.description %></p>
-              <span class="topic-link">进入专题 <b aria-hidden="true">↗</b></span>
-            </a>
-          <% }) %>
-        </div>
-      </section>
-
-      <%
-        const career = content.topics.find(function(topic) { return topic.id === "career"; });
-        const parenting = content.topics.find(function(topic) { return topic.id === "parenting"; });
-        const life = content.topics.find(function(topic) { return topic.id === "life"; });
-        const entry = function(id) { return content.entries.find(function(item) { return item.id === id && item.status !== "draft"; }); };
-        const careerWorks = content.entries.filter(function(item) {
-          return item.status !== "draft" && item.topicId === "career" && ["topic", "product", "series"].includes(item.kind) && item.id !== "career-promotion-album";
-        }).sort(function(a, b) { return a.order - b.order; });
-        const featuredWorks = careerWorks.filter(function(item) {
-          return ["career-family-tree", "career-teleprompter"].includes(item.id);
-        });
-        const supportingWorks = careerWorks.filter(function(item) {
-          return !["career-family-tree", "career-teleprompter"].includes(item.id);
-        });
-        const childGames = content.entries.filter(function(item) {
-          return item.status !== "draft" && item.topicId === "parenting" && item.kind === "game";
-        }).sort(function(a, b) { return a.order - b.order; });
-        const annualReview = entry("life-annual-review");
-        const daoProduct = entry("life-dao-de-jing");
-        const wechatChannel = content.channels.find(function(channel) { return channel.id === "wechat"; });
-      %>
-
-      <% if (career) { %>
-        <section class="detail-section detail-career" id="career-detail" style="--section-accent: <%= career.accent %>">
-          <div class="detail-shell">
-            <header class="detail-header reveal">
-              <div class="detail-index">
-                <span><%= career.number %></span>
-                <small><%= career.note %></small>
-              </div>
-              <div>
-                <p><%= career.title %></p>
-                <h2>
-                  <% career.detailTitle.split("\n").forEach(function(line, index) { %>
-                    <% if (index > 0) { %><br /><% } %><%= line %>
-                  <% }) %>
-                </h2>
-                <div class="detail-intro">
-                  <p><%= career.detailIntro %></p>
-                  <span><%= career.principle %></span>
-                </div>
-              </div>
-            </header>
-
-            <div class="works-layout-scroll">
-              <div class="works-layout">
-                <div class="works-featured">
-                <% featuredWorks.forEach(function(item, index) { %>
-                  <article class="work-card work-card-featured reveal <%= item.href ? "" : "is-coming" %>">
-                    <div class="work-card-visual visual-<%= (index % 3) + 1 %>">
-                      <% if (item.cover) { %>
-                        <img class="product-thumb" src="<%= item.cover %>" alt="<%= item.title %> 产品缩略图" />
-                      <% } else { %>
-                        <span>0<%= index + 1 %></span>
-                        <i></i><i></i><i></i>
-                      <% } %>
-                    </div>
-                    <div class="work-card-body">
-                      <p><%= item.eyebrow %></p>
-                      <h4><%= item.title %></h4>
-                      <p><%= item.summary %></p>
-                      <div class="work-tags"><% item.tags.forEach(function(tag) { %><span><%= tag %></span><% }) %></div>
-                      <% if (item.href) { %>
-                        <a href="<%= item.href %>" target="_blank" rel="noreferrer"><%= item.actionLabel %> <span>↗</span></a>
-                      <% } else { %>
-                        <span class="muted-action"><%= item.actionLabel %></span>
-                      <% } %>
-                    </div>
+        </section>
+        <div class="wrap reading">
+          <% for (const topicId of ['career', 'life']) { %>
+            <section id="<%= topicId %>-detail">
+              <h2 class="chapter" id="<%= topicId %>"><%= topicId === 'career' ? '职场手记' : '生活随笔' %></h2>
+              <div class="posts">
+                <% writings.filter(item => item.topicId === topicId).forEach(item => { %>
+                  <article>
+                    <h3><%= item.title %></h3><p><%= item.summary %></p>
+                    <% if (item.href) { %>
+                      <a href="<%= item.href %>" class="line"><%= item.actionLabel %></a>
+                    <% } else { %><small>整理中</small><% } %>
                   </article>
                 <% }) %>
-                </div>
-
-                <aside class="works-secondary-panel" aria-label="其他职场作品">
-                  <div class="works-secondary">
-                  <% supportingWorks.forEach(function(item, index) { %>
-                    <article class="work-card work-card-compact reveal <%= item.href ? "" : "is-coming" %>">
-                      <div class="work-card-body">
-                        <h4><%= item.title %></h4>
-                        <p><%= item.summary %></p>
-                        <% if (item.href) { %>
-                          <a href="<%= item.href %>" target="_blank" rel="noreferrer"><%= item.actionLabel %> <span>↗</span></a>
-                        <% } else { %>
-                          <span class="muted-action"><%= item.actionLabel %></span>
-                        <% } %>
-                      </div>
-                    </article>
-                  <% }) %>
-                  </div>
-                </aside>
+                <% if (topicId === 'life') { %>
+                  <button type="button" class="line" data-channel="wechat">去公众号读更多文章</button>
+                <% } %>
               </div>
+            </section>
+          <% } %>
+        </div>
+      <% } else { %>
+        <section class="wrap detail">
+          <a href="/#products" class="line">返回我的产品</a>
+          <%- include('sheep') %>
+          <div class="guide">
+            <img src="/assets/sheep-workshop.webp" width="700" height="1575" alt="小羊新衣应用的想象工坊界面，提供相册选花纹和挑一件新衣两个入口">
+            <div>
+              <h2>和孩子做一张羊年贺卡</h2>
+              <h3>挑一件新衣</h3>
+              <p>装好后打开「小羊新衣」。在想象工坊里试穿恐龙、太空和彩虹等主题新衣，也可以从相册选一幅孩子的画当花纹。</p>
+              <h3>一起大笑</h3>
+              <p>让一个人正对镜头，试试羊耳朵和卷角发箍。选好喜欢的造型，点「拍下笑脸」。</p>
+              <h3>把祝福送给家人</h3>
+              <p>在「作品收集」里选照片，保存或分享一张 1200 × 1440 的贺卡。照片和人脸合成都在手机上处理，拍照时无需联网。</p>
             </div>
           </div>
         </section>
       <% } %>
-
-      <% if (parenting) { %>
-        <section class="detail-section detail-parenting" id="parenting-detail" style="--section-accent: <%= parenting.accent %>">
-          <div class="detail-shell">
-            <header class="detail-header reveal">
-              <div class="detail-index">
-                <span><%= parenting.number %></span>
-                <small><%= parenting.note %></small>
-              </div>
-              <div>
-                <p><%= parenting.title %></p>
-                <h2>
-                  <% parenting.detailTitle.split("\n").forEach(function(line, index) { %>
-                    <% if (index > 0) { %><br /><% } %><%= line %>
-                  <% }) %>
-                </h2>
-                <div class="detail-intro">
-                  <p><%= parenting.detailIntro %></p>
-                  <span><%= parenting.principle %></span>
-                </div>
-              </div>
-            </header>
-
-            <div class="parenting-stage">
-              <% if (childGames.length) { %>
-                <div class="game-list">
-                  <% childGames.forEach(function(childGame) { %>
-                    <article class="game-card reveal">
-                      <div class="game-window">
-                        <div class="game-window-bar"><i></i><i></i><i></i><span>PLAYGROUND.exe</span></div>
-                        <div class="game-scene" aria-hidden="true">
-                          <% if (childGame.cover) { %>
-                            <img class="game-logo" src="<%= childGame.cover %>" alt="" />
-                          <% } else { %>
-                            <span class="pixel pixel-one"></span>
-                            <span class="pixel pixel-two"></span>
-                            <span class="pixel pixel-three"></span>
-                            <strong>?</strong>
-                          <% } %>
-                          <small>想法 → 尝试 → 作品</small>
-                        </div>
-                      </div>
-                      <div class="game-copy">
-                        <p><%= childGame.eyebrow %></p>
-                        <h3><%= childGame.title %></h3>
-                        <p><%= childGame.summary %></p>
-                        <div class="work-tags"><% childGame.tags.forEach(function(tag) { %><span><%= tag %></span><% }) %></div>
-                        <% if (childGame.href) { %>
-                          <a href="<%= childGame.href %>" target="_blank" rel="noreferrer"><%= childGame.actionLabel %> ↗</a>
-                        <% } else { %>
-                          <span class="muted-action"><%= childGame.actionLabel %></span>
-                        <% } %>
-                      </div>
-                    </article>
-                  <% }) %>
-                </div>
-              <% } %>
-
-              <aside class="parenting-notes reveal">
-                <p>HOW WE MAKE</p>
-                <ol>
-                  <li><span>01</span><div><strong>孩子先提问题</strong><small>从真实的好奇出发，不由成人预设标准答案</small></div></li>
-                  <li><span>02</span><div><strong>AI 帮忙搭脚手架</strong><small>构思、绘图和代码都可以协作，但选择留给孩子</small></div></li>
-                  <li><span>03</span><div><strong>一定要做出作品</strong><small>可以粗糙，可以失败，但要完成一次可玩的表达</small></div></li>
-                </ol>
-              </aside>
-            </div>
-          </div>
-        </section>
-      <% } %>
-
-      <% if (life) { %>
-        <section class="detail-section detail-life" id="life-detail" style="--section-accent: <%= life.accent %>">
-          <div class="detail-shell">
-            <header class="detail-header reveal">
-              <div class="detail-index">
-                <span><%= life.number %></span>
-                <small><%= life.note %></small>
-              </div>
-              <div>
-                <p><%= life.title %></p>
-                <h2>
-                  <% life.detailTitle.split("\n").forEach(function(line, index) { %>
-                    <% if (index > 0) { %><br /><% } %><%= line %>
-                  <% }) %>
-                </h2>
-                <div class="detail-intro">
-                  <p><%= life.detailIntro %></p>
-                  <span><%= life.principle %></span>
-                </div>
-              </div>
-            </header>
-
-            <div class="life-grid">
-              <% if (daoProduct) { %>
-                <article class="annual-card reveal">
-                  <div class="annual-copy">
-                    <p><%= daoProduct.eyebrow %></p>
-                    <h3><%= daoProduct.title %></h3>
-                    <p><%= daoProduct.summary %></p>
-                    <a href="<%= daoProduct.href %>" target="_blank" rel="noreferrer"><%= daoProduct.actionLabel %> <span>↗</span></a>
-                  </div>
-                </article>
-              <% } %>
-              <% if (annualReview) { %>
-                <article class="annual-card reveal">
-                  <div class="annual-years" aria-hidden="true">
-                    <span>2026</span><span>2025</span><span>2024</span><span>2023</span><span>…</span>
-                  </div>
-                  <div class="annual-copy">
-                    <p><%= annualReview.eyebrow %></p>
-                    <h3><%= annualReview.title %></h3>
-                    <p><%= annualReview.summary %></p>
-                    <a href="<%= annualReview.href %>" target="_blank" rel="noreferrer"><%= annualReview.actionLabel %> <span>↗</span></a>
-                  </div>
-                </article>
-              <% } %>
-
-              <% if (wechatChannel) { %>
-                <article class="wechat-card reveal">
-                  <div>
-                    <p><%= wechatChannel.platform %></p>
-                    <h3><%= wechatChannel.title %></h3>
-                    <p><%= wechatChannel.description %></p>
-                    <button class="button button-primary qr-trigger" type="button" data-qr-open="<%= wechatChannel.id %>">关注 <%= wechatChannel.handle %> <span>↗</span></button>
-                  </div>
-                  <button class="qr-preview qr-trigger" type="button" data-qr-open="<%= wechatChannel.id %>" aria-label="放大公众号二维码">
-                    <img src="<%= wechatChannel.qrImage %>" alt="<%= wechatChannel.handle %> 公众号二维码" />
-                    <span>点击放大</span>
-                  </button>
-                </article>
-              <% } %>
-            </div>
-          </div>
-        </section>
-      <% } %>
-
     </main>
-
-    <footer class="site-footer">
-      <span>© 2026 塔塔爸爸.ai</span>
+    <footer class="wrap">
+      <span>© <%= new Date().getFullYear() %> <%= profile.brand %></span>
       <span><%= content.settings.footerLine %></span>
       <% if (content.settings.showAdminLink) { %><a href="/admin">内容后台</a><% } %>
+      <a class="line" href="#top">回到顶部</a>
     </footer>
-
-    <dialog class="qr-dialog" data-qr-dialog>
-      <button class="dialog-close" type="button" data-qr-close aria-label="关闭二维码">×</button>
-      <% content.channels.forEach(function(channel) { %>
-        <div class="dialog-channel" data-qr-channel="<%= channel.id %>">
-          <span><%= channel.platform %></span>
-          <h2><%= channel.handle %></h2>
-          <img src="<%= channel.qrImage %>" alt="<%= channel.handle %> <%= channel.platform %>二维码" />
-          <p>在手机上长按识别，或使用微信扫一扫</p>
+    <dialog aria-labelledby="qr-title">
+      <form method="dialog"><button aria-label="关闭二维码">×</button></form>
+      <h2 id="qr-title">扫码关注</h2>
+      <% channels.forEach(item => { %>
+        <div data-qr="<%= item.id %>" hidden>
+          <img src="<%= item.qrImage %>" alt="<%= item.platform %>二维码" loading="lazy">
+          <p>用微信扫一扫，关注<%= item.platform %></p>
         </div>
       <% }) %>
+      <div data-qr="apk" hidden>
+        <img src="/assets/sheep-download.png" alt="新年小羊 Debug APK 二维码">
+        <p>用安卓手机相机扫码下载</p>
+        <a class="line" href="<%= sheepDownload %>" download>直接下载 Debug APK</a>
+      </div>
     </dialog>
   </body>
 </html>

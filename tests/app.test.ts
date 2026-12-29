@@ -22,50 +22,36 @@ after(async () => {
   });
 });
 
-test("公开首页包含人物主线和三个专题", async () => {
+test("首页以个人介绍开篇，产品、游戏和阅读入口可用", async () => {
   const response = await fetch(`${baseUrl}/`);
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /认真做一个人/);
-  assert.match(html, /AI 时代的牛马职场/);
-  assert.match(html, /AI 时代的育儿教育/);
-  assert.match(html, /AI 时代的生活智慧/);
+  assert.match(html, /<h1>在 AI 时代，[\s\S]*?做真实的自己[\s\S]*?<\/h1>[\s\S]*?id="products"[\s\S]*?href="\/newyear-sheep"/);
+  for (const id of ["products", "parenting-detail", "career-detail", "life-detail"]) {
+    assert.ok(html.includes(`href="#${id}"`));
+    assert.ok(html.includes(`id="${id}"`));
+  }
+  assert.match(html, /family-tree-thumb\.svg[\s\S]*?voiceover-thumb\.svg/);
+  assert.match(html, /技术转 PD[\s\S]*?产品经理[\s\S]*?大厂晋升系列[\s\S]*?查看完整系列/);
+  assert.equal(html.match(/大厂晋升系列/g)?.length, 1);
+  for (const channel of ["video", "wechat", "apk"]) {
+    assert.ok(html.includes(`data-channel="${channel}"`));
+    assert.ok(html.includes(`data-qr="${channel}"`));
+  }
 });
 
-test("首屏默认展示视频号二维码并可切换公众号", async () => {
-  const response = await fetch(`${baseUrl}/`);
-  const html = await response.text();
+test("小羊产品页提供扫码及可直接下载的安装包", async () => {
+  const response = await fetch(`${baseUrl}/newyear-sheep`);
   assert.equal(response.status, 200);
-  assert.match(html, /class="hero-qr-frame hero-qr-frame-video is-active"[\s\S]*?data-hero-qr-channel="video"/);
-  assert.match(html, /data-hero-qr-channel="wechat"[\s\S]*?hidden/);
-  assert.match(html, /data-hero-qr-toggle[\s\S]*?切换公众号/);
-  assert.doesNotMatch(html, /class="connect-section"/);
-});
-
-test("职场区块保留卡片并替换为晋升系列内容", async () => {
-  const response = await fetch(`${baseUrl}/`);
   const html = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(html, /class="work-card[^\"]*"[\s\S]*?大厂晋升系列[\s\S]*?系统复盘晋升背后的判断、影响力与长期能力[\s\S]*?查看完整系列/);
-  assert.doesNotMatch(html, /程序员转型系列/);
-});
-
-test("技术到产品的两个卡片统一移动到写下来做出来区块", async () => {
-  const response = await fetch(`${baseUrl}/`);
-  const html = await response.text();
-  assert.equal(response.status, 200);
-  assert.doesNotMatch(html, /class="wechat-topic-grid"/);
-  assert.match(html, /class="works-layout"[\s\S]*?技术转 PD[\s\S]*?产品经理/);
-});
-
-test("写下来做出来采用左侧产品缩略图加右侧三项列表布局", async () => {
-  const response = await fetch(`${baseUrl}/`);
-  const html = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(html, /class="works-featured"[\s\S]*?family-tree-thumb\.svg[\s\S]*?voiceover-thumb\.svg/);
-  assert.match(html, /class="works-secondary-panel"[\s\S]*?技术转 PD[\s\S]*?产品经理[\s\S]*?大厂晋升系列/);
-  assert.doesNotMatch(html, /MORE WORK \/ 03|WECHAT TOPIC 01|WECHAT TOPIC 02/);
-  assert.doesNotMatch(html, /写下来，做出来/);
+  assert.match(html, /<h1>新年小羊<\/h1>/);
+  assert.match(html, /sheep-download\.png/);
+  const href = html.match(/href="(\/downloads\/[^"]+\.apk)" download/)?.[1];
+  assert.ok(href);
+  const file = await fetch(baseUrl + href, { headers: { Range: "bytes=0-3" } });
+  assert.equal(file.status, 206);
+  assert.match(file.headers.get("content-disposition") ?? "", /attachment/);
+  assert.deepEqual([...new Uint8Array(await file.arrayBuffer())], [80, 75, 3, 4]);
 });
 
 test("后台接口拒绝未登录访问", async () => {
