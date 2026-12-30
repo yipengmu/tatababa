@@ -1,0 +1,30 @@
+<% const excerpts = [
+  [8, '第八章', '上善若水。', '水善利万物而不争，', '处众人之所恶，故几于道。'],
+  [22, '第二十二章', '曲则全，枉则直，', '洼则盈，敝则新，', '少则得，多则惑。'],
+  [33, '第三十三章', '知人者智，自知者明；', '胜人者有力，自胜者强；', '知足者富，强行者有志。']
+]; %>
+<section class="experience">
+  <div class="excerpt" data-sampler>
+    <div class="choices" aria-label="选择试读章节" role="group" hidden>
+      <% for (const [,label] of excerpts) { %><button type="button"><%= label %></button><% } %>
+    </div>
+    <div aria-live="polite">
+      <% excerpts.forEach(([number, label, ...lines], index) => { %>
+        <div data-sample <%= index ? 'hidden' : '' %>>
+          <blockquote><% lines.forEach(line => { %><span><%= line %></span><% }) %></blockquote>
+          <a class="line" href="https://dao.tatababa.top/read/<%= number %>">读完<%= label %></a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="notations">
+    <h2>读到哪一句，停一停</h2>
+    <h3>找一章合眼缘的</h3>
+    <p>从目录里选一句熟悉的话，点进去读完这一章。不用登录，也能读完全部原文。</p>
+    <h3>在字里行间写批注</h3>
+    <p>把字号调到舒服的大小。选中一段话，记下今天的理解。下次重读时，再看看自己当时在想什么。</p>
+    <h3>听听别人怎么读</h3>
+    <p>每一章都有自己的共读频道。读一篇领读分享，也可以到「发现」里找附近的共读地点。</p>
+    <a class="line" href="https://dao.tatababa.top/discover">去发现共读</a>
+  </div>
+</section>

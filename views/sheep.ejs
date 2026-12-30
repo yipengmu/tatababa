@@ -12,22 +12,12 @@
     <% } %>
     <p><%= sheep.summary %></p>
     <% if (productPage) { %>
-      <div class="download">
-        <button type="button" class="code" data-channel="apk" aria-label="放大下载二维码">
-          <img src="/assets/sheep-download.png" alt="安卓扫码下载">
-        </button>
-        <div>
-          <a class="primary" href="<%= sheepDownload %>" download>下载 Debug APK</a>
-          <small>Android 8.0 及以上 · 52.7 MB</small>
-          <small>v0.9.2 · 扫码或点击下载</small>
-        </div>
-      </div>
-      <p class="hint">在微信里打开时，点右上角「···」，选择用浏览器打开。</p>
+      <%- include('download', { apk: sheepApk }) %>
     <% } else { %>
       <div class="tools">
         <a class="primary" href="/newyear-sheep"><%= sheep.actionLabel %></a>
         <button type="button" class="line" data-channel="apk">扫码下载</button>
-        <a class="line" href="<%= sheepDownload %>" download>下载 Debug APK</a>
+        <a class="line" href="<%= sheepApk.url %>" download>安卓下载</a>
       </div>
     <% } %>
   </div>

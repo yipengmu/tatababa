@@ -1,0 +1,11 @@
+<div class="download">
+  <button type="button" class="code" data-channel="<%= apk.channel %>" aria-label="放大下载二维码">
+    <img src="<%= apk.image %>" width="135" height="135" alt="安卓扫码下载">
+  </button>
+  <div>
+    <a class="primary" href="<%= apk.url %>" download>下载安卓版 APK</a>
+    <small>Android 8.0 及以上 · <%= apk.size %> MB</small>
+    <small>v<%= apk.version %> · 扫码或点击下载</small>
+  </div>
+</div>
+<p class="hint">微信里请点右上角「···」，用浏览器打开。</p>

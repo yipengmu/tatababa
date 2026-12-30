@@ -12,11 +12,11 @@
     <meta property="og:image" content="<%= socialImageUrl %>" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="<%= canonicalUrl %>" />
-    <link rel="icon" href="/assets/<%= productPage ? 'sheep-icon.webp' : 'tata-dog.png' %>" />
+    <link rel="icon" href="<%= page?.slug === 'newyear-sheep' ? '/assets/sheep-icon.webp' : '/assets/tata-dog.png' %>" />
     <title><%= pageTitle %></title>
-    <link rel="preload" href="/assets/headline.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles/site.css?v=studio" />
-    <script src="/scripts/site.js?v=studio" defer></script>
+    <link rel="preload" href="/assets/studio-book.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/site.css?v=books2" />
+    <script src="/scripts/site.js?v=books2" defer></script>
   </head>
   <body id="top">
     <%
@@ -70,12 +70,27 @@
             <h2 class="chapter" id="products-title">我的产品</h2>
             <% if (sheep) { %><%- include('sheep') %><% } %>
             <div class="catalogue">
-              <% products.forEach(item => { %>
+              <% products.forEach(item => {
+                const info = pages.find(page => page.id === item.id);
+                const href = info ? '/' + info.slug : item.href;
+              %>
                 <article>
-                  <% if (item.cover) { %><img src="<%= item.cover %>" alt="" loading="lazy"><% } else { %><span class="book" aria-hidden="true">道</span><% } %>
-                  <div><h3><%= item.title %></h3>
-                  <p><%= item.summary %></p>
-                  <% if (item.href) { %><a href="<%= item.href %>" class="line"><%= item.actionLabel %></a><% } %></div>
+                  <% if (item.cover) { %>
+                    <a class="plate" href="<%= href %>" tabindex="-1" aria-hidden="true"><img src="<%= item.cover %>" alt="" loading="lazy" width="1024" height="768"></a>
+                  <% } %>
+                  <div>
+                    <h3><a href="<%= href %>"><%= item.title %></a></h3>
+                    <p><%= item.summary %></p>
+                    <div class="tools">
+                      <% if (info) { %><a href="<%= href %>" class="line" aria-label="了解<%= item.title %>">产品介绍</a><% } %>
+                      <% if (info?.apk) { %>
+                        <a href="<%= info.apk.url %>" download class="line">安卓下载</a>
+                        <button type="button" class="line" data-channel="<%= info.apk.channel %>" aria-label="扫码下载口播搭档">扫码</button>
+                      <% } else if (item.href) { %>
+                        <a href="<%= info?.slug === 'family-tree' ? 'https://tree.tatababa.top/app' : item.href %>" class="line"><%= item.actionLabel %></a>
+                      <% } %>
+                    </div>
+                  </div>
                 </article>
               <% }) %>
             </div>
@@ -119,6 +134,7 @@
       <% } else { %>
         <section class="wrap detail">
           <a href="/#products" class="line">返回我的产品</a>
+          <% if (page.slug === 'newyear-sheep') { %>
           <%- include('sheep') %>
           <div class="guide">
             <img src="/assets/sheep-workshop.webp" width="700" height="1575" alt="小羊新衣应用的想象工坊界面，提供相册选花纹和挑一件新衣两个入口">
@@ -132,6 +148,9 @@
               <p>在「作品收集」里选照片，保存或分享一张 1200 × 1440 的贺卡。照片和人脸合成都在手机上处理，拍照时无需联网。</p>
             </div>
           </div>
+          <% } else { %>
+            <%- include('product') %>
+          <% } %>
         </section>
       <% } %>
     </main>
@@ -150,11 +169,13 @@
           <p>用微信扫一扫，关注<%= item.platform %></p>
         </div>
       <% }) %>
-      <div data-qr="apk" hidden>
-        <img src="/assets/sheep-download.png" alt="新年小羊 Debug APK 二维码">
-        <p>用安卓手机相机扫码下载</p>
-        <a class="line" href="<%= sheepDownload %>" download>直接下载 Debug APK</a>
-      </div>
+      <% for (const { apk } of pages) { if (!apk || (page && page.apk !== apk)) continue; %>
+        <div data-qr="<%= apk.channel %>" data-title="<%= apk.title %>" hidden>
+          <img src="<%= apk.image %>" alt="<%= apk.title %>安卓下载二维码" loading="lazy">
+          <p>用安卓手机相机扫码下载</p>
+          <a class="line" href="<%= apk.url %>" download>直接下载 APK</a>
+        </div>
+      <% } %>
     </dialog>
   </body>
 </html>

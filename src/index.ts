@@ -1,3 +1,4 @@
+import { pages, sheepApk, voiceApk } from "./products.js";
 import path from "node:path";
 import cookieParser from "cookie-parser";
 import ejs from "ejs";
@@ -82,30 +83,36 @@ app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
 
-const sheepDownload = "/downloads/newyear-sheep-0.9.2-debug.apk";
+app.get("/downloads/newyear-sheep-0.9.2-debug.apk", (_req, res) => res.redirect(301, sheepApk.url));
 app.use((request, response, next) => {
-  if (request.path === sheepDownload) response.attachment(path.basename(sheepDownload));
+  if ([sheepApk.url, voiceApk.url].includes(request.path)) response.attachment(path.basename(request.path));
   next();
 });
 
 // Vercel serves public/** from its CDN. This middleware keeps local development identical.
 app.use(express.static(path.join(projectRoot, "public"), { maxAge: "1h", etag: true }));
 
-app.get(["/", "/newyear-sheep"], async (request, response) => {
+app.get(["/", ...pages.map(page => "/" + page.slug)], async (request, response) => {
   const content = await getSiteContent();
-  const sheep = content.entries.find(item => item.id === "newyear-sheep" && item.status === "published");
-  const productPage = request.path !== "/";
-  if (productPage && !sheep) return response.status(404).send("产品暂未发布");
+  const published = content.entries.filter(item => item.kind === "product" && item.status === "published");
+  const visiblePages = pages.filter(page => published.some(item => item.id === page.id));
+  const slug = request.path.split("/")[1]?.toLowerCase();
+  const page = visiblePages.find(item => item.slug === slug);
+  const product = published.find(item => item.id === page?.id);
+  if (slug && !product) return response.status(404).send("产品暂未发布");
   const origin = trustedPublicOrigin();
   response.render("home", {
     content,
-    sheep,
-    sheepDownload,
-    productPage,
-    pageTitle: productPage ? "新年小羊｜塔塔爸爸的羊年贺卡相机" : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
-    pageDescription: productPage ? sheep?.summary : content.profile.intro,
-    canonicalUrl: productPage ? `${origin}/newyear-sheep` : origin,
-    socialImageUrl: `${origin}/assets/${productPage ? "sheep-icon" : "family-studio"}.webp`
+    product,
+    page,
+    pages: visiblePages,
+    sheep: published.find(item => item.id === "newyear-sheep"),
+    sheepApk,
+    productPage: Boolean(page),
+    pageTitle: page && product ? `${product.title}｜${page.subtitle} · 塔塔爸爸` : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
+    pageDescription: product?.summary ?? content.profile.intro,
+    canonicalUrl: page ? `${origin}/${page.slug}` : origin,
+    socialImageUrl: new URL(product?.cover || "/assets/family-studio.webp", origin).href
   });
 });
 

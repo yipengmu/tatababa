@@ -1,0 +1,34 @@
+<% const memories = [
+  ['奶奶', '种下柿子树', '搬进老院子的头一年，你爷爷从集上带回一棵树苗。我拿搪瓷缸子给它浇水。'],
+  ['爸爸', '树下的合影', '拍这张照片的时候，我站在小板凳上。你奶奶在旁边，悄悄拽着我的衣角。'],
+  ['我', '今天又结果了', '奶奶让我挑最软的那一个。我把柿子分成三份，我们就坐在树下吃完了。']
+]; %>
+<section class="experience">
+  <div class="album" data-sampler>
+    <div class="album-top">院里的柿子树 <small>家谱故事示例</small></div>
+    <div class="spread">
+      <div class="choices" aria-label="选择家人，读一段回忆" role="group" hidden>
+        <% for (const [name] of memories) { %><button type="button"><%= name %></button><% } %>
+      </div>
+      <div aria-live="polite">
+        <% memories.forEach(([name,label,story], index) => { %>
+          <div data-sample <%= index ? 'hidden' : '' %>>
+            <h3><%= label %></h3>
+            <p>“<%= story %>”</p>
+            <small>—— <%= name %>的回忆</small>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+  <div class="notations">
+    <h2>给老照片补上名字</h2>
+    <h3>先记下你认识的人</h3>
+    <p>从自己开始，添上父母和祖辈。记不清的地方先留着，下次回家再问。</p>
+    <h3>把关系连起来</h3>
+    <p>点开家谱里的名字，顺着连线往上看，就能给孩子讲清楚，爸爸的奶奶是他的曾祖母。</p>
+    <h3>把故事留在家里</h3>
+    <p>给家人补上照片和经历。家庭空间默认私密，只有获得授权的家人可以访问，资料也能导出备份。</p>
+    <a class="line" href="<%= product.href %>">去谱里官网</a>
+  </div>
+</section>

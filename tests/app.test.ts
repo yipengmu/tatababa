@@ -31,7 +31,7 @@ test("首页以个人介绍开篇，产品、游戏和阅读入口可用", async
     assert.ok(html.includes(`href="#${id}"`));
     assert.ok(html.includes(`id="${id}"`));
   }
-  assert.match(html, /family-tree-thumb\.svg[\s\S]*?voiceover-thumb\.svg/);
+  assert.match(html, /family-tree-story\.webp[\s\S]*?voiceover-story\.webp/);
   assert.match(html, /技术转 PD[\s\S]*?产品经理[\s\S]*?大厂晋升系列[\s\S]*?查看完整系列/);
   assert.equal(html.match(/大厂晋升系列/g)?.length, 1);
   for (const channel of ["video", "wechat", "apk"]) {
@@ -45,7 +45,7 @@ test("小羊产品页提供扫码及可直接下载的安装包", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<h1>新年小羊<\/h1>/);
-  assert.match(html, /sheep-download\.png/);
+  assert.match(html, /sheep-android\.png/);
   const href = html.match(/href="(\/downloads\/[^"]+\.apk)" download/)?.[1];
   assert.ok(href);
   const file = await fetch(baseUrl + href, { headers: { Range: "bytes=0-3" } });
@@ -95,4 +95,32 @@ test("本地管理员可以登录、读取并保存内容", async () => {
   const saved = await saveResponse.json();
   assert.equal(saveResponse.status, 200);
   assert.equal(saved.ok, true);
+});
+
+test("产品介绍与直达入口并存，提词器单独下载，旧小羊二维码仍可用", async () => {
+  const home = await (await fetch(baseUrl)).text();
+  for (const [slug, title, action] of [
+    ["voiceover", "口播搭档", "/downloads/voiceover-1.0.apk"],
+    ["daodejing", "道德经", "https://dao.tatababa.top/read/8"],
+    ["family-tree", "谱里", "https://tree.tatababa.top/app/demo"]
+  ] as const) {
+    assert.ok(home.includes('href="/' + slug + '"'));
+    const response = await fetch(baseUrl + "/" + slug);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes("<h1>" + title + "</h1>"));
+    assert.ok(html.includes('href="' + action + '"'));
+    assert.doesNotMatch(html, /debug|newyear-sheep/i);
+    if (slug === "voiceover") {
+      assert.match(html, /voiceover-android\.png/);
+      const download = await fetch(baseUrl + action, { headers: { Range: "bytes=0-3" } });
+      assert.equal(download.status, 206);
+      assert.match(download.headers.get("content-disposition") || "", /attachment/);
+      assert.deepEqual([...new Uint8Array(await download.arrayBuffer())], [80, 75, 3, 4]);
+    }
+  }
+  assert.doesNotMatch(home, /debug/i);
+  assert.doesNotMatch(await (await fetch(baseUrl + "/newyear-sheep")).text(), /debug/i);
+  const legacy = await fetch(baseUrl + "/downloads/newyear-sheep-0.9.2-debug.apk", { redirect: "manual" });
+  assert.equal(legacy.headers.get("location"), "/downloads/newyear-sheep-0.9.2.apk");
 });

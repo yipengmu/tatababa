@@ -1,0 +1,34 @@
+<%
+  const voice = page.slug === 'voiceover';
+  const dao = page.slug === 'daodejing';
+  const alt = voice ? '爸爸对着三脚架上的手机，讲起桌上的纸飞机' :
+    dao ? '松绿色线装《道德经》，旁边是一杯茶和一片银杏叶' : '祖孙三代坐在一起，听奶奶讲老相册里的故事';
+%>
+<article class="edition <%= page.slug %>">
+  <div class="opening">
+    <div class="product-copy">
+      <h1><%= product.title %></h1>
+      <% if (voice) { %>
+        <h2>看着镜头，慢慢说。</h2>
+        <p>把台本放在镜头旁边。说到哪儿，字就亮到哪儿。录完，划掉多余的口头禅，加上字幕，直接存进手机相册。</p>
+        <%- include('download', { apk: page.apk }) %>
+      <% } else if (dao) { %>
+        <h2>留一盏茶的时间，读一章。</h2>
+        <p>「一起读书」是一个公益共读网站。八十一章原文，随时翻开就能读。遇到有感触的句子，划下来，给以后的自己留几句话。</p>
+        <div class="tools">
+          <a class="primary" href="<%= product.href %>">打开目录</a>
+          <a class="line" href="https://dao.tatababa.top/read/1">从第一章读起</a>
+        </div>
+      <% } else { %>
+        <h2>年轻人的第一份家谱。</h2>
+        <p>翻开旧相册，问问家人，照片里抱着你的人是谁？从这一个名字开始，记下她和你的关系，再把她讲过的故事留给孩子。</p>
+        <div class="tools">
+          <a class="primary" href="https://tree.tatababa.top/app/demo">看看示范家谱</a>
+          <a class="line" href="https://tree.tatababa.top/app">进入我的家谱</a>
+        </div>
+      <% } %>
+    </div>
+    <img class="story-art" src="<%= product.cover %>" width="1024" height="768" fetchpriority="high" alt="<%= alt %>">
+  </div>
+  <%- include(page.slug) %>
+</article>

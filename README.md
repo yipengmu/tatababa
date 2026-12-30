@@ -67,4 +67,8 @@ PUBLIC_SITE_URL
 - 产品方案：`docs/personal-homepage-spec.md`
 - 视觉参考：`docs/design-references.md`
 
-正式上线前需要把“技术转 PD”“产品经理”“程序员转型”、家谱产品、口播 App 和孩子游戏的真实链接补进后台。
+## 产品页与安卓下载
+
+首页的产品列表来自 `data/site-content.json`，详情页路由和 APK 元数据在 `src/products.ts`。道德经、谱里、口播搭档和新年小羊分别对应 `/daodejing`、`/family-tree`、`/voiceover`、`/newyear-sheep`。家谱示例是虚构内容，网页提词演示无需音视频权限。
+
+更新 APK 时请保留旧下载链接，更新包名、版本和大小，并用新的资源文件名生成二维码。二维码指向 www.tatababa.top 同域的 APK，静态图片有长期缓存。上线前应解码核对目标，校验签名和下载文件。口播搭档公开构建需将 DEEPSEEK_API_KEY 设为空字符串，不要直接分发带本地配置的安装包。
