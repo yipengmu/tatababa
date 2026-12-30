@@ -15,7 +15,7 @@
     <link rel="icon" href="<%= page?.slug === 'newyear-sheep' ? '/assets/sheep-icon.webp' : '/assets/tata-dog.png' %>" />
     <title><%= pageTitle %></title>
     <link rel="preload" href="/assets/studio-book.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles/site.css?v=books2" />
+    <link rel="stylesheet" href="/styles/site.css?v=yearcut1" />
     <script src="/scripts/site.js?v=books2" defer></script>
   </head>
   <body id="top">
@@ -43,7 +43,9 @@
       </nav>
     </header>
     <main id="main">
-      <% if (!productPage) { %>
+      <% if (yearcutPage) { %>
+        <%- include("yearcut", { standalone: true }) %>
+      <% } else if (!productPage) { %>
         <section class="intro wrap">
           <div class="intro-text">
             <h1><%= profile.headline %><br><span><%= profile.headlineAccent %></span></h1>
@@ -131,6 +133,7 @@
             </section>
           <% } %>
         </div>
+        <%- include("yearcut", { standalone: false }) %>
       <% } else { %>
         <section class="wrap detail">
           <a href="/#products" class="line">返回我的产品</a>

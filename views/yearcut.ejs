@@ -1,0 +1,32 @@
+<section class="wrap yearcut" id="yearcut" aria-labelledby="yearcut-title">
+  <% if (standalone) { %>
+    <a class="line yearcut-back" href="/#yearcut">返回个人主页</a>
+  <% } else { %>
+    <h2 class="chapter">推荐项目</h2>
+  <% } %>
+  <div class="yearcut-feature">
+    <div class="yearcut-copy">
+      <% if (standalone) { %>
+        <h1 id="yearcut-title">YearCut Studio</h1>
+      <% } else { %>
+        <h3 id="yearcut-title">YearCut Studio</h3>
+      <% } %>
+      <p class="yearcut-subtitle">年度纪录片工作台</p>
+      <p>给家里剪 2026 年回顾时，我做了一个工作台。从手机相册挑出值得留下的照片，按月份排进时间线，配上字幕和地点，就能在电脑上导出一部年度纪录片。</p>
+      <% if (standalone) { %>
+        <a class="yearcut-action" href="/downloads/YearCut-0.1.0.zip" download>下载源码 <span>v0.1.0 · MIT</span></a>
+      <% } else { %>
+        <a class="yearcut-action" href="/yearcut">了解 YearCut <span aria-hidden="true">↗</span></a>
+      <% } %>
+    </div>
+    <img class="yearcut-screen" src="/assets/yearcut-studio-010.jpg" width="1440" height="900" <%= standalone ? 'fetchpriority="high"' : 'loading="lazy"' %> alt="YearCut Studio 的四季示例。左侧是素材库，中间预览竖屏画面，右侧编辑字幕，底部是剪辑时间线">
+  </div>
+  <% if (standalone) { %>
+    <div class="yearcut-workflow">
+      <article><h2>先选片</h2><p>从本地文件夹导入，或连接 Android 查看手机相册。亲宝宝适配目前为实验功能，按当前概览页推荐，确认缩略图后才下载原图。</p></article>
+      <article><h2>再剪辑</h2><p>按月回看，给镜头加标题、字幕和地点。拖动时间线调整顺序，预览横版或竖版。</p></article>
+      <article><h2>本机出片</h2><p>先导出 360p 校片，再输出 720p 或 1080p MP4。家庭素材和项目留在自己的电脑上。</p></article>
+    </div>
+    <p class="yearcut-setup">源码包内有安装说明、可生成的四季示例，以及供能执行本机命令的智能体使用的 YearCut Skill。</p>
+  <% } %>
+</section>

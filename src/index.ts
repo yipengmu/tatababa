@@ -92,14 +92,15 @@ app.use((request, response, next) => {
 // Vercel serves public/** from its CDN. This middleware keeps local development identical.
 app.use(express.static(path.join(projectRoot, "public"), { maxAge: "1h", etag: true }));
 
-app.get(["/", ...pages.map(page => "/" + page.slug)], async (request, response) => {
+app.get(["/", "/yearcut", ...pages.map(page => "/" + page.slug)], async (request, response) => {
   const content = await getSiteContent();
   const published = content.entries.filter(item => item.kind === "product" && item.status === "published");
   const visiblePages = pages.filter(page => published.some(item => item.id === page.id));
   const slug = request.path.split("/")[1]?.toLowerCase();
   const page = visiblePages.find(item => item.slug === slug);
   const product = published.find(item => item.id === page?.id);
-  if (slug && !product) return response.status(404).send("产品暂未发布");
+  const yearcutPage = slug === "yearcut";
+  if (slug && !yearcutPage && !product) return response.status(404).send("产品暂未发布");
   const origin = trustedPublicOrigin();
   response.render("home", {
     content,
@@ -108,11 +109,12 @@ app.get(["/", ...pages.map(page => "/" + page.slug)], async (request, response) 
     pages: visiblePages,
     sheep: published.find(item => item.id === "newyear-sheep"),
     sheepApk,
-    productPage: Boolean(page),
-    pageTitle: page && product ? `${product.title}｜${page.subtitle} · 塔塔爸爸` : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
-    pageDescription: product?.summary ?? content.profile.intro,
-    canonicalUrl: page ? `${origin}/${page.slug}` : origin,
-    socialImageUrl: new URL(product?.cover || "/assets/family-studio.webp", origin).href
+    yearcutPage,
+    productPage: Boolean(page) || yearcutPage,
+    pageTitle: yearcutPage ? "YearCut Studio｜年度纪录片工作台 · 塔塔爸爸" : page && product ? `${product.title}｜${page.subtitle} · 塔塔爸爸` : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
+    pageDescription: yearcutPage ? "从手机相册挑选一年的照片，在本机剪成一部年度纪录片。" : product?.summary ?? content.profile.intro,
+    canonicalUrl: yearcutPage ? `${origin}/yearcut` : page ? `${origin}/${page.slug}` : origin,
+    socialImageUrl: new URL(yearcutPage ? "/assets/yearcut-studio-010.jpg" : product?.cover || "/assets/family-studio.webp", origin).href
   });
 });
 

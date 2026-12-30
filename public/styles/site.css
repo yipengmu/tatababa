@@ -411,3 +411,48 @@ body:has(dialog[open]) { overflow: hidden; }
   .playback button { font-size: 13px; }
   .catalogue article { gap: 13px; }
 }
+
+.yearcut { padding-block: 0 64px; }
+.yearcut-back { display: inline-block; margin-block: 28px 20px; }
+.yearcut-feature {
+  display: grid;
+  grid-template-columns: minmax(230px, .82fr) minmax(0, 1.75fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(22px, 4vw, 48px);
+  background: #18191d;
+  border-radius: 14px;
+  color: #fcf8ee;
+}
+.yearcut-copy h1, .yearcut-copy h3 {
+  font: 750 clamp(32px, 4.5vw, 62px)/1.04 system-ui, sans-serif;
+  letter-spacing: -.052em;
+}
+.yearcut-copy p { color: #d9d5cf; line-height: 1.75; }
+.yearcut-copy .yearcut-subtitle { color: #ff9a76; margin: 11px 0 14px; font-weight: 700; }
+.yearcut-screen { width: 100%; border: 1px solid #4e4d54; border-radius: 8px; }
+.yearcut-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 9px 14px;
+  color: #211611;
+  background: #ff906b;
+  border-radius: 5px;
+  font-weight: 700;
+}
+.yearcut-action:hover { background: #ffb39a; }
+.yearcut-action span { font-size: .78em; }
+.yearcut-workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  padding-block: 36px 24px;
+}
+.yearcut-workflow h2 { font-size: 25px; margin-bottom: 7px; }
+.yearcut-setup { padding-top: 22px; border-top: 1px solid var(--rule); }
+@media (max-width: 740px) {
+  .yearcut-feature, .yearcut-workflow { grid-template-columns: 1fr; }
+  .yearcut-screen { grid-row: 1; }
+}

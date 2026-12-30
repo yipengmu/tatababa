@@ -124,3 +124,16 @@ test("产品介绍与直达入口并存，提词器单独下载，旧小羊二�
   const legacy = await fetch(baseUrl + "/downloads/newyear-sheep-0.9.2-debug.apk", { redirect: "manual" });
   assert.equal(legacy.headers.get("location"), "/downloads/newyear-sheep-0.9.2.apk");
 });
+
+test("首页推荐 YearCut，介绍页展示示例工作台和源码下载", async () => {
+  const home = await fetch(baseUrl + "/").then(response => response.text());
+  assert.match(home, /id="life-detail"[\s\S]*?id="yearcut"[\s\S]*?href="\/yearcut"/);
+  const response = await fetch(baseUrl + "/yearcut");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<h1 id="yearcut-title">YearCut Studio<\/h1>/);
+  assert.match(html, /yearcut-studio-010\.jpg/);
+  const archive = await fetch(baseUrl + "/downloads/YearCut-0.1.0.zip");
+  assert.equal(archive.status, 200);
+  assert.deepEqual([...new Uint8Array(await archive.arrayBuffer()).slice(0, 4)], [80, 75, 3, 4]);
+});
