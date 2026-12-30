@@ -31,7 +31,7 @@ test("首页以个人介绍开篇，产品、游戏和阅读入口可用", async
     assert.ok(html.includes(`href="#${id}"`));
     assert.ok(html.includes(`id="${id}"`));
   }
-  assert.match(html, /family-tree-album\.webp[\s\S]*?voiceover-story\.webp/);
+  assert.match(html, /family-tree-sketch\.webp[\s\S]*?voiceover-story\.webp/);
   assert.match(html, /技术转 PD[\s\S]*?产品经理[\s\S]*?大厂晋升系列[\s\S]*?查看完整系列/);
   assert.equal(html.match(/大厂晋升系列/g)?.length, 1);
   for (const channel of ["video", "wechat", "apk"]) {
