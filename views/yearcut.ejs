@@ -1,12 +1,53 @@
-<section class="wrap yearcut" id="yearcut" aria-labelledby="yearcut-title">
-  <h2 class="chapter">推荐项目</h2>
-  <div class="yearcut-feature">
-    <div class="yearcut-copy">
-      <h3 id="yearcut-title">YearCut Studio</h3>
-      <p class="yearcut-subtitle">年度纪录片工作台</p>
-      <p>给家里剪 2026 年回顾时，我做了一个工作台。从手机相册挑出值得留下的照片，按月份排进时间线，配上字幕和地点，就能在电脑上导出一部年度纪录片。</p>
-      <a class="yearcut-action" href="/yearcut">了解 YearCut <span aria-hidden="true">↗</span></a>
+<div class="yc-showcase">
+    <div class="yc-intro">
+      <div class="yc-brand">
+        <svg width="27" height="26" viewBox="0 0 32 29" fill="currentColor" aria-hidden="true"><path d="M0 2h8l7 11-4 7zM21 2h9L14 28H5z"/></svg>
+        <% if (yearcutPage) { %>
+          <h1 id="yearcut-title">YearCut Studio</h1>
+        <% } else { %>
+          <a href="/yearcut">YearCut Studio</a>
+        <% } %>
+        <span>年度纪录片工作台</span>
+      </div>
+      <h2>贝塔和卡塔的这一年</h2>
+      <p>从元旦的海边全家福，到新家的第一顿饭，我把兄弟俩的 2026 年剪成了五分钟。</p>
     </div>
-    <img class="yearcut-screen" src="/assets/yearcut-studio-010.jpg" width="1440" height="900" loading="lazy" alt="YearCut Studio 的四季示例。左侧是素材库，中间预览竖屏画面，右侧编辑字幕，底部是剪辑时间线">
+    <div class="yc-player">
+      <video id="family-film" width="900" height="1600" controls playsinline preload="none"
+        poster="/media/yearcut/cover.jpg" src="/media/yearcut/2026.mp4"
+        aria-label="2026 年度留念 · 贝塔和卡塔的这一年">
+        <a href="/media/yearcut/2026.mp4">打开完整影片</a>
+      </video>
+      <button type="button" class="yc-poster" aria-label="播放贝塔和卡塔的这一年" aria-controls="family-film" hidden>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="currentColor"/>
+          <path d="M19 15 33 24 19 33Z" fill="#101922"/>
+        </svg>
+      </button>
+    </div>
+    <div class="yc-actions">
+      <button type="button" class="yc-play" aria-controls="family-film" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M4 2 16 9 4 16Z"/>
+        </svg>
+        <span>播放全片</span><time datetime="PT5M">05:00</time>
+      </button>
+      <a href="<%= yearcutPage ? '#studio' : '/yearcut#studio' %>">看看工作台 <span aria-hidden="true"><%= yearcutPage ? '↓' : '↗' %></span></a>
+    </div>
+    <div class="yc-scenes" hidden>
+      <h3>从这里看起</h3>
+      <div>
+        <% for (const scene of [
+          { name: '和姥爷在青海湖', image: 'qinghai', start: 136, time: '02:16' },
+          { name: '兄弟俩的合影', image: 'brothers', start: 200, time: '03:20' },
+          { name: '家门口的鲤鱼灯会', image: 'lanterns', start: 286, time: '04:46' }
+        ]) { %>
+          <button type="button" aria-controls="family-film" data-start="<%= scene.start %>">
+            <span><img src="/media/yearcut/<%= scene.image %>.jpg" width="480" height="328" alt=""><time><%= scene.time %></time></span>
+            <%= scene.name %>
+          </button>
+        <% } %>
+      </div>
+    </div>
+    <p class="yc-error" role="status" hidden>当前浏览器无法播放，<a class="line" href="/media/yearcut/2026.mp4">单独打开影片</a></p>
   </div>
-</section>

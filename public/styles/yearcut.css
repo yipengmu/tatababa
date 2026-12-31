@@ -38,7 +38,7 @@
 }
 .yc-brand { gap: 8px; margin-bottom: clamp(24px, 3vw, 48px); }
 .yc-brand svg { color: var(--coral); }
-.yc-brand h1 { font: 700 22px/1.2 system-ui, sans-serif; letter-spacing: -.05em; }
+.yc-brand :is(h1, a) { font: 700 22px/1.2 system-ui, sans-serif; letter-spacing: -.05em; }
 .yc-brand span {
   font-size: 13px;
   letter-spacing: .08em;
@@ -132,7 +132,7 @@
   .yc-showcase { grid-template-columns: 1fr; grid-template-rows: auto; padding: 26px 5vw; }
   .yc-intro { text-align: center; }
   .yc-brand { justify-content: center; margin-bottom: 15px; gap: 5px; }
-  .yc-brand h1 { font-size: 18px; }
+  .yc-brand :is(h1, a) { font-size: 18px; }
   .yc-brand svg { width: 21px; }
   .yc-brand span { font-size: 12px; padding-left: 10px; margin-left: 5px; letter-spacing: 0; }
   .yc-intro h2 { font-size: clamp(23px, 7.45vw, 39px); }
@@ -151,3 +151,5 @@
   .yc-play time { display: none; }
   .yc-brand span { font-size: 11px; }
 }
+
+#yearcut.yc-page { padding-top: 0; scroll-margin-top: 24px; }

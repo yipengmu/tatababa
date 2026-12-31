@@ -16,8 +16,8 @@
     <title><%= pageTitle %></title>
     <link rel="preload" href="/assets/studio-book.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles/site.css?v=yearcut2" />
-    <% if (yearcutPage) { %>
-      <link rel="stylesheet" href="/styles/yearcut.css" />
+    <% if (yearcutPage || !productPage) { %>
+      <link rel="stylesheet" href="/styles/yearcut.css?v=2" />
       <script src="/scripts/yearcut.js" defer></script>
     <% } %>
     <script src="/scripts/site.js?v=books2" defer></script>
@@ -26,7 +26,7 @@
     <%
       const {profile, entries, channels} = content;
       const available = entries.filter(item => item.status !== 'draft').sort((a,b) => a.order-b.order);
-      const products = available.filter(item => item.kind === 'product' && item.id !== 'newyear-sheep');
+      const products = available.filter(item => item.kind === 'product');
       const games = available.filter(item => item.kind === 'game');
       const writings = available.filter(item => !['game','product'].includes(item.kind)
         && item.id !== 'career-promotion-album');
@@ -74,7 +74,9 @@
         <div class="wrap" id="topics">
           <section id="products" aria-labelledby="products-title">
             <h2 class="chapter" id="products-title">我的产品</h2>
-            <% if (sheep) { %><%- include('sheep') %><% } %>
+            <div id="yearcut" class="yc-page">
+              <%- include("yearcut") %>
+            </div>
             <div class="catalogue">
               <% products.forEach(item => {
                 const info = pages.find(page => page.id === item.id);
@@ -91,7 +93,7 @@
                       <% if (info) { %><a href="<%= href %>" class="line" aria-label="了解<%= item.title %>">产品介绍</a><% } %>
                       <% if (info?.apk) { %>
                         <a href="<%= info.apk.url %>" download class="line">安卓下载</a>
-                        <button type="button" class="line" data-channel="<%= info.apk.channel %>" aria-label="扫码下载口播搭档">扫码</button>
+                        <button type="button" class="line" data-channel="<%= info.apk.channel %>" aria-label="扫码下载<%= item.title %>">扫码</button>
                       <% } else if (item.href) { %>
                         <a href="<%= info?.slug === 'family-tree' ? 'https://tree.tatababa.top/app' : item.href %>" class="line"><%= item.actionLabel %></a>
                       <% } %>
@@ -137,7 +139,6 @@
             </section>
           <% } %>
         </div>
-        <%- include("yearcut") %>
       <% } else { %>
         <section class="wrap detail">
           <a href="/#products" class="line">返回我的产品</a>

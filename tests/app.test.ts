@@ -127,13 +127,14 @@ test("产品介绍与直达入口并存，提词器单独下载，旧小羊二�
 
 test("首页推荐 YearCut，介绍页展示示例工作台和源码下载", async () => {
   const home = await fetch(baseUrl + "/").then(response => response.text());
-  assert.match(home, /id="life-detail"[\s\S]*?id="yearcut"[\s\S]*?href="\/yearcut"/);
+  assert.match(home, /class="intro wrap"[\s\S]*?id="products"[\s\S]*?id="yearcut"[\s\S]*?href="\/yearcut"/);
   const response = await fetch(baseUrl + "/yearcut");
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /<h1 id="yearcut-title">YearCut Studio<\/h1>/);
   assert.match(html, /yearcut-studio-010\.jpg/);
-  assert.doesNotMatch(home, /family-film/);
+  assert.equal(home.match(/<video id="family-film"/g)?.length, 1);
+  assert.match(home, /href="\/yearcut#studio"[\s\S]*?class="yc-scenes"[\s\S]*?class="catalogue"/);
   assert.match(html, /<video[^>]+playsinline[^>]+preload="none"/);
   const movie = html.match(/src="(\/media\/yearcut\/[^"]+\.mp4)"/)?.[1];
   assert.ok(movie);
