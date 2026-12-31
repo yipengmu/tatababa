@@ -133,6 +133,14 @@ test("首页推荐 YearCut，介绍页展示示例工作台和源码下载", asy
   const html = await response.text();
   assert.match(html, /<h1 id="yearcut-title">YearCut Studio<\/h1>/);
   assert.match(html, /yearcut-studio-010\.jpg/);
+  assert.doesNotMatch(home, /family-film/);
+  assert.match(html, /<video[^>]+playsinline[^>]+preload="none"/);
+  const movie = html.match(/src="(\/media\/yearcut\/[^"]+\.mp4)"/)?.[1];
+  assert.ok(movie);
+  const clip = await fetch(baseUrl + movie, { headers: { Range: "bytes=0-11" } });
+  assert.equal(clip.status, 206);
+  assert.equal(clip.headers.get("content-type"), "video/mp4");
+  assert.equal(Buffer.from(await clip.arrayBuffer()).toString("ascii", 4, 8), "ftyp");
   const archive = await fetch(baseUrl + "/downloads/YearCut-0.1.0.zip");
   assert.equal(archive.status, 200);
   assert.deepEqual([...new Uint8Array(await archive.arrayBuffer()).slice(0, 4)], [80, 75, 3, 4]);

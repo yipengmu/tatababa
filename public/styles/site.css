@@ -413,7 +413,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 .yearcut { padding-block: 0 64px; }
-.yearcut-back { display: inline-block; margin-block: 28px 20px; }
 .yearcut-feature {
   display: grid;
   grid-template-columns: minmax(230px, .82fr) minmax(0, 1.75fr);
@@ -424,7 +423,7 @@ body:has(dialog[open]) { overflow: hidden; }
   border-radius: 14px;
   color: #fcf8ee;
 }
-.yearcut-copy h1, .yearcut-copy h3 {
+.yearcut-copy h3 {
   font: 750 clamp(32px, 4.5vw, 62px)/1.04 system-ui, sans-serif;
   letter-spacing: -.052em;
 }
@@ -444,15 +443,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .yearcut-action:hover { background: #ffb39a; }
 .yearcut-action span { font-size: .78em; }
-.yearcut-workflow {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 40px;
-  padding-block: 36px 24px;
-}
-.yearcut-workflow h2 { font-size: 25px; margin-bottom: 7px; }
-.yearcut-setup { padding-top: 22px; border-top: 1px solid var(--rule); }
 @media (max-width: 740px) {
-  .yearcut-feature, .yearcut-workflow { grid-template-columns: 1fr; }
+  .yearcut-feature { grid-template-columns: 1fr; }
   .yearcut-screen { grid-row: 1; }
 }

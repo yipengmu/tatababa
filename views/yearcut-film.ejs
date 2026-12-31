@@ -1,0 +1,71 @@
+<section class="wrap yc-page" aria-labelledby="yearcut-title">
+  <div class="yc-showcase">
+    <div class="yc-intro">
+      <div class="yc-brand">
+        <svg width="27" height="26" viewBox="0 0 32 29" fill="currentColor" aria-hidden="true"><path d="M0 2h8l7 11-4 7zM21 2h9L14 28H5z"/></svg>
+        <h1 id="yearcut-title">YearCut Studio</h1>
+        <span>年度纪录片工作台</span>
+      </div>
+      <h2>贝塔和卡塔的这一年</h2>
+      <p>从元旦的海边全家福，到新家的第一顿饭，我把兄弟俩的 2026 年剪成了五分钟。</p>
+    </div>
+    <div class="yc-player">
+      <video id="family-film" width="900" height="1600" controls playsinline preload="none"
+        poster="/media/yearcut/cover.jpg" src="/media/yearcut/2026.mp4"
+        aria-label="2026 年度留念 · 贝塔和卡塔的这一年">
+        <a href="/media/yearcut/2026.mp4">打开完整影片</a>
+      </video>
+      <button type="button" class="yc-poster" aria-label="播放贝塔和卡塔的这一年" aria-controls="family-film" hidden>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="currentColor"/>
+          <path d="M19 15 33 24 19 33Z" fill="#101922"/>
+        </svg>
+      </button>
+    </div>
+    <div class="yc-actions">
+      <button type="button" class="yc-play" aria-controls="family-film" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M4 2 16 9 4 16Z"/>
+        </svg>
+        <span>播放全片</span><time datetime="PT5M">05:00</time>
+      </button>
+      <a href="#studio">看看工作台 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="yc-scenes" hidden>
+      <h3>从这里看起</h3>
+      <div>
+        <% for (const scene of [
+          { name: '和姥爷在青海湖', image: 'qinghai', start: 136, time: '02:16' },
+          { name: '兄弟俩的合影', image: 'brothers', start: 200, time: '03:20' },
+          { name: '家门口的鲤鱼灯会', image: 'lanterns', start: 286, time: '04:46' }
+        ]) { %>
+          <button type="button" aria-controls="family-film" data-start="<%= scene.start %>">
+            <span><img src="/media/yearcut/<%= scene.image %>.jpg" width="480" height="328" alt=""><time><%= scene.time %></time></span>
+            <%= scene.name %>
+          </button>
+        <% } %>
+      </div>
+    </div>
+    <p class="yc-error" role="status" hidden>当前浏览器无法播放，<a class="line" href="/media/yearcut/2026.mp4">单独打开影片</a></p>
+  </div>
+  <div id="studio" class="yc-studio">
+    <div>
+      <h2>这部片子是怎么剪的？</h2>
+      <p>给两个孩子整理相册时，我常常翻到同一天、同一个地方拍的十几张照片。为了找出最想留下的那几张，我做了 YearCut。</p>
+      <dl>
+        <dt>先选片</dt>
+        <dd>从本地文件夹或 Android 手机导入，按月挑选。亲宝宝支持按页预览，确认后再下载原图，目前仍在试验中。</dd>
+        <dt>排时间线</dt>
+        <dd>拖动镜头调整顺序，给照片补上地点和字幕，切换横版或竖版预览。</dd>
+        <dt>在电脑上导出</dt>
+        <dd>先看 360p 小样，再导出 720p 或 1080p MP4。示例影片里的地图和生肖动画是为这部片子单独做的。</dd>
+      </dl>
+      <a class="yearcut-action" href="/downloads/YearCut-0.1.0.zip" download>下载源码 <span>v0.1.0 · MIT</span></a>
+      <p class="yc-package">含安装说明、四季示例和 YearCut Skill</p>
+    </div>
+    <a class="yc-preview" href="/assets/yearcut-studio-010.jpg" aria-label="查看 YearCut 剪辑界面大图">
+      <img class="yearcut-screen" src="/assets/yearcut-studio-010.jpg" width="1440" height="900" loading="lazy" alt="YearCut 四季示例，左侧选片，右侧编辑字幕，下方排列镜头">
+    </a>
+  </div>
+  <a href="/#yearcut" class="line">返回个人主页</a>
+</section>
