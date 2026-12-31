@@ -105,6 +105,7 @@ nav a:hover, h3 a:hover, .line:hover { color: var(--red); }
   clip-path: polygon(44% 0, 58% 0, 56% 36%, 88% 18%, 96% 34%, 66% 50%, 100% 64%, 90% 81%, 56% 61%, 58% 100%, 39% 100%, 43% 61%, 12% 83%, 4% 67%, 34% 49%, 0 33%, 10% 16%, 42% 36%);
 }
 #products { border-top: 1px solid var(--ink); padding: 43px 0 83px; }
+#products-title { margin-bottom: clamp(22px, 2.4vw, 36px); }
 .sheep {
   display: grid;
   grid-template-columns: 50% 1fr;
@@ -129,18 +130,24 @@ nav a:hover, h3 a:hover, .line:hover { color: var(--red); }
 .tools { gap: 12px 24px; flex-wrap: wrap; }
 .line { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; font-weight: 550; }
 .tools .line { font-size: 15px; }
-.catalogue, .game-list {
+.game-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4%;
 }
-.catalogue { border-top: 1px solid var(--rule); padding-top: 38px; }
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px clamp(16px, 2.4vw, 32px);
+  border-top: 1px solid var(--rule);
+  padding-top: 38px;
+}
 .catalogue article { display: flex; flex-direction: column; }
 .catalogue article > div { display: flex; flex-direction: column; flex: 1; }
 .catalogue .tools { margin-top: auto; gap: 6px 19px; }
 .plate { display: block; margin-bottom: 22px; }
 .plate img, .story-art { width: 100%; mix-blend-mode: multiply; border-radius: 3px; }
-.plate img { transition: transform .25s; }
+.plate img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s; }
 .plate:hover img { transform: translateY(-5px); }
 .catalogue h3 { font-size: 28px; }
 .catalogue .tools .line { padding-block: 6px; }
@@ -237,6 +244,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .flock img:nth-child(2) { bottom: 9%; }
   .tools { gap: 12px 16px; }
   .tools .primary { padding-inline: 15px; }
+}
+@media (761px <= width < 1000px) {
+  .catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 44px); }

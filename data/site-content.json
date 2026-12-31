@@ -59,7 +59,7 @@
       "title": "新年小羊",
       "summary": "给小羊挑件新衣，对着镜头笑一笑。孩子的笑脸就出现在羊年贺卡上，过年可以发给爷爷奶奶。",
       "href": "https://www.tatababa.top/newyear-sheep",
-      "cover": "/assets/sheep-icon.webp",
+      "cover": "/assets/sheep-story.jpg",
       "actionLabel": "了解新年小羊",
       "tags": [
         "Android",
@@ -67,7 +67,7 @@
       ],
       "status": "published",
       "featured": true,
-      "order": 1
+      "order": 70
     },
     {
       "id": "career-promotion-album",
