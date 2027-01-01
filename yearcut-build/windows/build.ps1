@@ -18,10 +18,10 @@ $sdk = "$PWD/build/Microsoft.Web.WebView2"
 Copy-Item "$sdk/lib/net462/Microsoft.Web.WebView2.Core.dll","$sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll","$sdk/runtimes/win-x64/native/WebView2Loader.dll" $out
 Get-ChildItem $sdk -File | Where-Object Name -Match 'LICENSE|NOTICE|REDIST' | Copy-Item -Destination $out
 $csc = "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
-$flags = @('/nologo','/target:winexe','/platform:x64','/codepage:65001','/win32icon:windows/YearCut.ico','/win32manifest:windows/app.manifest','/r:System.Web.Extensions.dll',"/r:$out/Microsoft.Web.WebView2.Core.dll","/r:$out/Microsoft.Web.WebView2.WinForms.dll")
-& $csc @flags "/out:$out/YearCut.exe" windows/YearCut.cs
+$flags = @('/nologo','/target:winexe','/platform:x64','/codepage:65001','/win32icon:windows\YearCut.ico','/win32manifest:windows\app.manifest','/r:System.Web.Extensions.dll',"/r:$out\Microsoft.Web.WebView2.Core.dll","/r:$out\Microsoft.Web.WebView2.WinForms.dll")
+& $csc @flags "/out:$out\YearCut.exe" windows\YearCut.cs
 Check-Exit
-& $csc @flags '/define:SMOKE' "/out:$out/Smoke.exe" windows/YearCut.cs
+& $csc @flags '/define:SMOKE' "/out:$out\Smoke.exe" windows\YearCut.cs
 Check-Exit
 python macos/check_engine.py "$out/Engine/YearCutEngine.exe"
 Check-Exit
