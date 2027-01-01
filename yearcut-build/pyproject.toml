@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yearcut"
+version = "0.1.1"
+description = "A local-first annual documentary editor for your photo library"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["Flask>=3.0,<4", "Pillow>=10.3", "pillow-heif>=0.18", "imageio-ffmpeg>=0.5"]
+license = {text="MIT"}
+
+[project.scripts]
+yearcut = "yearcut.__main__:main"
+
+[tool.setuptools]
+packages = ["yearcut"]
+
+[tool.setuptools.package-data]
+yearcut = ["static/*", "ocr.swift"]
+
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

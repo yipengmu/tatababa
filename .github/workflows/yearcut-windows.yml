@@ -1,0 +1,29 @@
+name: YearCut Windows x64
+on:
+  push:
+    branches: [yearcut-windows-020]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: yearcut-build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: yearcut-build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: NuGet/setup-nuget@v2
+      - run: ./windows/build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YearCut-Windows
+          path: yearcut-build/dist/YearCut-Windows-0.2.0-x64.zip
+          if-no-files-found: error
+          retention-days: 3

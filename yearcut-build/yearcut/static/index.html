@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>YearCut Studio</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/icons.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="29" viewBox="0 0 32 29" fill="currentColor">
+          <path d="M0 2h8l7 11-4 7zM21 2h9L14 28H5z" /></svg
+        >YearCut
+      </div>
+      <button id="project"></button>
+      <nav>
+        <button id="review"><i data-i="Images"></i>选片</button
+        ><button id="edit" class="active">
+          <i data-i="Clapperboard"></i>剪辑
+        </button>
+      </nav>
+      <div class="grow"></div>
+      <span id="saved"></span>
+      <button id="backup" title="项目备份与恢复">
+        <i data-i="FileJson"></i>
+      </button>
+      <button id="export" class="primary">
+        <i data-i="ArrowUpRight"></i>导出视频
+      </button>
+    </header>
+    <main>
+      <aside class="shelf">
+        <div class="row heading">
+          <strong>素材库</strong><span id="count"></span>
+          <div class="grow"></div>
+          <button id="import" class="sub"><i data-i="Plus"></i>导入</button>
+        </div>
+        <div class="filters">
+          <div class="search">
+            <i data-i="Search"></i
+            ><input id="query" placeholder="搜索素材、地点或字幕" />
+          </div>
+          <select id="filter" aria-label="筛选"></select>
+        </div>
+        <div id="summary"></div>
+        <div id="grid"></div>
+      </aside>
+      <section id="stage">
+        <div class="row stagebar">
+          <button id="ratio"></button>
+          <div class="grow"></div>
+          <div id="modes"></div>
+          <div class="grow"></div>
+          <button id="expand" title="全屏"><i data-i="Maximize2"></i></button>
+        </div>
+        <div id="well">
+          <div id="canvas">
+            <video id="master" playsinline preload="auto"></video>
+            <div class="draft" id="draft"></div>
+          </div>
+        </div>
+        <div class="controls row">
+          <div id="timer"></div>
+          <div class="transport">
+            <button id="back" title="上一张"><i data-i="SkipBack"></i></button
+            ><button id="play" title="播放或暂停"></button
+            ><button id="next" title="下一张">
+              <i data-i="SkipForward"></i>
+            </button>
+          </div>
+          <div class="grow"></div>
+          <button id="mute" title="静音"></button>
+        </div>
+        <audio id="track"></audio>
+      </section>
+      <aside class="inspector">
+        <div class="row tabs">
+          <button id="detail" class="active">镜头</button
+          ><button id="sound">配乐</button><button id="settings">项目</button>
+        </div>
+        <div id="fields"></div>
+      </aside>
+    </main>
+    <footer>
+      <div class="row tools">
+        <strong>时间线</strong><span id="total"></span>
+        <div class="divider"></div>
+        <button id="undo" title="撤销"><i data-i="Undo2"></i></button
+        ><button id="redo" title="重做"><i data-i="Redo2"></i></button>
+        <div class="grow"></div>
+        <button id="fit">适应窗口</button
+        ><button id="zoomout"><i data-i="Minus"></i></button
+        ><input
+          id="zoom"
+          aria-label="时间线缩放"
+          type="range"
+          min="3"
+          max="140"
+          value="72"
+        /><button id="zoomin"><i data-i="Plus"></i></button>
+      </div>
+      <div class="timeline">
+        <div class="tracks">
+          <div><i data-i="Film"></i>画面</div>
+          <div><i data-i="Captions"></i>字幕</div>
+          <button id="audioTab"><i data-i="Music2"></i>配乐</button>
+        </div>
+        <div id="scroll"><div id="strip"></div></div>
+      </div>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="toast" hidden></div>
+  </body>
+</html>
