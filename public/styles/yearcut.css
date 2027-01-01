@@ -168,3 +168,21 @@
 .yc-instructions summary { cursor: pointer; }
 .yc-instructions p { margin: 12px 0; }
 #yc-prompt { padding: 12px 16px; background: #f2eee3; border-left: 3px solid var(--coral); overflow-wrap: anywhere; user-select: all; margin-top: 8px; }
+
+.yc-release { font-weight: 650; margin-top: 22px; color: var(--ink); }
+.yc-warning { margin: 5px 0 15px; font-size: 14px; }
+.yc-downloads { display: flex; gap: 10px; flex-wrap: wrap; }
+.yc-downloads a { display: flex; flex: 1 1 180px; align-items: center; justify-content: center; gap: 12px; padding: 13px 10px; background: var(--coral); border-radius: 8px; color: #271a15; font-size: 16px; font-weight: 700; line-height: 1.55; }
+.yc-downloads a:hover { background: #ffad88; }
+.yc-downloads svg { flex: 0 0 24px; width: 24px; height: 24px; }
+.yc-downloads a:first-child svg { fill: currentColor; }
+.yc-downloads small { display: block; font-size: 12px; font-weight: 500; }
+.yc-skill { display: grid; grid-template-columns: 1fr minmax(360px, 42%); gap: 6%; padding-block: 32px; border-top: 1px solid var(--rule); }
+.yc-skill h3 { margin-bottom: 8px; }
+.yc-skill .yc-install { margin-top: 0; }
+.yc-skill .yearcut-action { background: var(--ink); color: var(--paper); }
+.yc-skill .yearcut-action:hover { background: var(--text); }
+@media (max-width: 800px) {
+  .yc-skill { grid-template-columns: 1fr; gap: 18px; }
+  .yc-downloads a { justify-content: flex-start; padding-left: 20px; }
+}

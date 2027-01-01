@@ -1,0 +1,2 @@
+f0dd6326350d783bbe3cb671633f93298a04edf3957b0be20d45b31932dabe44  YearCut-Mac-0.2.0-arm64.zip
+f07fb33a850b123d4e58cbbd4124fc3b84d808c1cbee60392f8eca86cfdb109c  YearCut-Windows-0.2.0-x64.zip

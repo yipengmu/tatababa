@@ -125,13 +125,22 @@ test("产品介绍与直达入口并存，提词器单独下载，旧小羊二�
   assert.equal(legacy.headers.get("location"), "/downloads/newyear-sheep-0.9.2.apk");
 });
 
-test("首页推荐 YearCut，介绍页提供 Agent 指令和完整包", async () => {
+test("首页推荐 YearCut，介绍页提供双端试用版和 Skill", async () => {
   const home = await fetch(baseUrl + "/").then(response => response.text());
   assert.match(home, /class="intro wrap"[\s\S]*?id="products"[\s\S]*?id="yearcut"[\s\S]*?href="\/yearcut"/);
   const response = await fetch(baseUrl + "/yearcut");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<h1 id="yearcut-title">YearCut Skill<\/h1>/);
+  assert.match(html, /<h1 id="yearcut-title">YearCut<\/h1>/);
+  assert.match(html, /尚未签名.*未经 Apple 开发者签名和公证/);
+  assert.doesNotMatch(html, /暂未提供独立桌面安装包/);
+  for (const platform of ["Windows-0.2.0-x64", "Mac-0.2.0-arm64"]) {
+    const path = "/downloads/YearCut-" + platform + ".zip";
+    assert.ok(html.includes('href="' + path + '" download'));
+    const file = await fetch(baseUrl + path, { headers: { Range: "bytes=0-3" } });
+    assert.equal(file.status, 206);
+    assert.deepEqual([...new Uint8Array(await file.arrayBuffer())], [80, 75, 3, 4]);
+  }
   assert.match(html, /id="yc-copy"[^>]*>复制给 Agent 的指令/);
   assert.match(html, /id="yc-prompt">请下载 https?:\/\/[^\s]+\/downloads\/YearCut-Skill-0\.1\.1\.zip.*yearcut\/SKILL\.md.*scripts\/start\.py --setup --demo --open.*先别扫描私人相册/);
   assert.match(html, /href="\/downloads\/YearCut-Skill-0\.1\.1\.zip" download/);
