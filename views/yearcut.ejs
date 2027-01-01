@@ -3,14 +3,14 @@
       <div class="yc-brand">
         <svg width="27" height="26" viewBox="0 0 32 29" fill="currentColor" aria-hidden="true"><path d="M0 2h8l7 11-4 7zM21 2h9L14 28H5z"/></svg>
         <% if (yearcutPage) { %>
-          <h1 id="yearcut-title">YearCut Studio</h1>
+          <h1 id="yearcut-title">YearCut Skill</h1>
         <% } else { %>
-          <a href="/yearcut">YearCut Studio</a>
+          <a href="/yearcut">YearCut Skill</a>
         <% } %>
-        <span>年度纪录片工作台</span>
+        <span>年度相册短片</span>
       </div>
       <h2>贝塔和卡塔的这一年</h2>
-      <p>从元旦的海边全家福，到新家的第一顿饭，我把兄弟俩的 2026 年剪成了五分钟。</p>
+      <p>从元旦的海边全家福，到新家的第一顿饭，我把兄弟俩的 2026 年剪成了五分钟。用 YearCut，你也可以从自己的相册里挑出这一年最想留下的画面。</p>
     </div>
     <div class="yc-player">
       <video id="family-film" width="900" height="1600" controls playsinline preload="none"
@@ -32,7 +32,7 @@
         </svg>
         <span>播放全片</span><time datetime="PT5M">05:00</time>
       </button>
-      <a href="<%= yearcutPage ? '#studio' : '/yearcut#studio' %>">看看工作台 <span aria-hidden="true"><%= yearcutPage ? '↓' : '↗' %></span></a>
+      <a href="<%= yearcutPage ? '#studio' : '/yearcut#studio' %>">试用 YearCut <span aria-hidden="true"><%= yearcutPage ? '↓' : '↗' %></span></a>
     </div>
     <div class="yc-scenes" hidden>
       <h3>从这里看起</h3>

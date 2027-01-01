@@ -41,3 +41,19 @@ film.controls = false;
 poster.hidden = false;
 toggle.hidden = false;
 scenes.hidden = false;
+
+const copyInstruction = document.querySelector("#yc-copy");
+if (copyInstruction) {
+  copyInstruction.hidden = false;
+  copyInstruction.addEventListener("click", async () => {
+    const prompt = document.querySelector("#yc-prompt");
+    const status = document.querySelector("#yc-status");
+    try {
+      await navigator.clipboard.writeText(prompt.textContent.trim());
+      status.textContent = "已复制，请粘贴到 Agent 对话框";
+    } catch {
+      prompt.closest("details").open = true;
+      status.textContent = "请手动复制下方指令";
+    }
+  });
+}

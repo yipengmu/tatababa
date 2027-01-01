@@ -111,8 +111,8 @@ app.get(["/", "/yearcut", ...pages.map(page => "/" + page.slug)], async (request
     sheepApk,
     yearcutPage,
     productPage: Boolean(page) || yearcutPage,
-    pageTitle: yearcutPage ? "YearCut Studio｜年度纪录片工作台 · 塔塔爸爸" : page && product ? `${product.title}｜${page.subtitle} · 塔塔爸爸` : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
-    pageDescription: yearcutPage ? "从手机相册挑选一年的照片，在本机剪成一部年度纪录片。" : product?.summary ?? content.profile.intro,
+    pageTitle: yearcutPage ? "YearCut Skill｜年度相册短片 · 塔塔爸爸" : page && product ? `${product.title}｜${page.subtitle} · 塔塔爸爸` : "塔塔爸爸.ai｜在 AI 时代，做真实的自己",
+    pageDescription: yearcutPage ? "把指令发给本机 Agent，安装 YearCut Skill，在浏览器里按月选片，用自己的电脑导出年度短片。" : product?.summary ?? content.profile.intro,
     canonicalUrl: yearcutPage ? `${origin}/yearcut` : page ? `${origin}/${page.slug}` : origin,
     socialImageUrl: new URL(yearcutPage ? "/assets/yearcut-studio-010.jpg" : product?.cover || "/assets/family-studio.webp", origin).href
   });

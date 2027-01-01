@@ -125,13 +125,18 @@ test("产品介绍与直达入口并存，提词器单独下载，旧小羊二�
   assert.equal(legacy.headers.get("location"), "/downloads/newyear-sheep-0.9.2.apk");
 });
 
-test("首页推荐 YearCut，介绍页展示示例工作台和源码下载", async () => {
+test("首页推荐 YearCut，介绍页提供 Agent 指令和完整包", async () => {
   const home = await fetch(baseUrl + "/").then(response => response.text());
   assert.match(home, /class="intro wrap"[\s\S]*?id="products"[\s\S]*?id="yearcut"[\s\S]*?href="\/yearcut"/);
   const response = await fetch(baseUrl + "/yearcut");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<h1 id="yearcut-title">YearCut Studio<\/h1>/);
+  assert.match(html, /<h1 id="yearcut-title">YearCut Skill<\/h1>/);
+  assert.match(html, /id="yc-copy"[^>]*>复制给 Agent 的指令/);
+  assert.match(html, /id="yc-prompt">请下载 https?:\/\/[^\s]+\/downloads\/YearCut-Skill-0\.1\.1\.zip.*yearcut\/SKILL\.md.*scripts\/start\.py --setup --demo --open.*先别扫描私人相册/);
+  assert.match(html, /href="\/downloads\/YearCut-Skill-0\.1\.1\.zip" download/);
+  assert.match(html, /如果我附上了 ZIP，请直接使用附件/);
+  assert.match(html, /试完示例，换成你的一年/);
   assert.match(html, /yearcut-studio-010\.jpg/);
   assert.equal(home.match(/<video id="family-film"/g)?.length, 1);
   assert.match(home, /href="\/yearcut#studio"[\s\S]*?class="yc-scenes"[\s\S]*?class="catalogue"/);
@@ -142,7 +147,7 @@ test("首页推荐 YearCut，介绍页展示示例工作台和源码下载", asy
   assert.equal(clip.status, 206);
   assert.equal(clip.headers.get("content-type"), "video/mp4");
   assert.equal(Buffer.from(await clip.arrayBuffer()).toString("ascii", 4, 8), "ftyp");
-  const archive = await fetch(baseUrl + "/downloads/YearCut-0.1.0.zip");
+  const archive = await fetch(baseUrl + "/downloads/YearCut-Skill-0.1.1.zip");
   assert.equal(archive.status, 200);
   assert.deepEqual([...new Uint8Array(await archive.arrayBuffer()).slice(0, 4)], [80, 75, 3, 4]);
 });

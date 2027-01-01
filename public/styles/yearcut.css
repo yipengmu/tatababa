@@ -110,15 +110,21 @@
 .yc-error { grid-column: 1/-1; color: #fff; }
 .yc-studio {
   display: grid;
-  grid-template-columns: 36% 1fr;
+  grid-template-columns: 40% 1fr;
   gap: 6%;
   align-items: center;
   padding-block: 68px;
 }
-.yc-studio h2 { font-size: clamp(27px, 2.45vw, 34px); margin-bottom: 16px; }
-.yc-studio dl { margin: 22px 0 0; }
-.yc-studio dt { font-weight: 650; margin: 13px 0 1px; }
-.yc-studio dd { margin: 0; color: var(--text); font-size: 15px; }
+.yc-studio h2, .yc-next h2 { font-size: clamp(27px, 2.45vw, 34px); margin-bottom: 16px; }
+.yc-install { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 22px; }
+.yc-install .yearcut-action { margin: 0; padding: 11px 18px; }
+.yc-install .line { font-size: 15px; padding-block: 8px; }
+.yc-next { border-top: 1px solid var(--rule); padding: 38px 0; }
+.yc-next ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; list-style: none; padding: 0; margin: 24px 0; }
+.yc-next li { counter-increment: item; }
+.yc-next h3 { font-family: inherit; font-size: 18px; font-weight: 650; margin-bottom: 8px; }
+.yc-next h3::before { content: counter(item, decimal-leading-zero); color: var(--red); font: 600 14px ui-monospace, monospace; margin-right: 10px; }
+.yc-next li p { font-size: 15px; }
 .yc-package { font-size: 13px; margin-top: 9px; }
 .yc-preview { box-shadow: 0 16px 34px #3524151c; border-radius: 8px; }
 @media (max-width: 1000px) {
@@ -145,6 +151,7 @@
   .yc-scenes > div { gap: 8px; align-items: start; }
   .yc-scenes img { aspect-ratio: 1.2; }
   .yc-scenes time { font-size: 10px; bottom: 3px; right: 3px; }
+  .yc-next ol { grid-template-columns: 1fr; gap: 20px; }
   .yc-studio { grid-template-columns: 1fr; gap: 26px; padding-block: 40px 32px; }
 }
 @media (max-width: 370px) {
@@ -153,3 +160,11 @@
 }
 
 #yearcut.yc-page { padding-top: 0; scroll-margin-top: 24px; }
+
+#yc-copy[hidden] { display: none; }
+#yc-status { font-size: 14px; color: #236156; }
+#yc-status:not(:empty) { margin-top: 10px; }
+.yc-instructions { margin-top: 14px; font-size: 15px; }
+.yc-instructions summary { cursor: pointer; }
+.yc-instructions p { margin: 12px 0; }
+#yc-prompt { padding: 12px 16px; background: #f2eee3; border-left: 3px solid var(--coral); overflow-wrap: anywhere; user-select: all; margin-top: 8px; }

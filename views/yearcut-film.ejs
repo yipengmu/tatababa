@@ -2,22 +2,33 @@
   <%- include("yearcut") %>
   <div id="studio" class="yc-studio">
     <div>
-      <h2>这部片子是怎么剪的？</h2>
-      <p>给两个孩子整理相册时，我常常翻到同一天、同一个地方拍的十几张照片。为了找出最想留下的那几张，我做了 YearCut。</p>
-      <dl>
-        <dt>先选片</dt>
-        <dd>从本地文件夹或 Android 手机导入，按月挑选。亲宝宝支持按页预览，确认后再下载原图，目前仍在试验中。</dd>
-        <dt>排时间线</dt>
-        <dd>拖动镜头调整顺序，给照片补上地点和字幕，切换横版或竖版预览。</dd>
-        <dt>在电脑上导出</dt>
-        <dd>先看 360p 小样，再导出 720p 或 1080p MP4。示例影片里的地图和生肖动画是为这部片子单独做的。</dd>
-      </dl>
-      <a class="yearcut-action" href="/downloads/YearCut-0.1.0.zip" download>下载源码 <span>v0.1.0 · MIT</span></a>
-      <p class="yc-package">含安装说明、四季示例和 YearCut Skill</p>
+      <h2>用你的相册，剪一部年度短片</h2>
+      <p>把指令发给能在电脑上执行命令的 Agent。它会安装 YearCut Skill，在浏览器里打开 24 秒的「四季来信」。示例由插画组成，无需提供照片。</p>
+      <% const archive = "/downloads/YearCut-Skill-0.1.1.zip"; %>
+      <div class="yc-install">
+        <button type="button" class="yearcut-action" id="yc-copy" hidden>复制给 Agent 的指令</button>
+        <a class="line" href="<%= archive %>" download>下载 Skill ZIP</a>
+      </div>
+      <p role="status" id="yc-status"></p>
+      <details class="yc-instructions">
+        <summary>查看指令与安装要求</summary>
+        <p id="yc-prompt">请下载 <%= new URL(archive, canonicalUrl).href %> 到本机（如果我附上了 ZIP，请直接使用附件），解压到新目录并读取 yearcut/SKILL.md。在解压后的 yearcut 目录运行 python3 scripts/start.py --setup --demo --open（Windows 用 py -3 替代 python3），把工作台链接发给我。先别扫描私人相册。等我指定年份和文件夹后，再按月推荐照片，等我确认选片后再导出。</p>
+        <p>如果 Agent 无法下载，请把 ZIP 和指令一起发给它。首次安装需联网，已在 macOS 和 Chrome 上验证。暂未提供独立桌面安装包。</p>
+      </details>
+      <p class="yc-package">v0.1.1 · MIT 许可 · 需要 Python 3.9 或更高版本</p>
     </div>
     <a class="yc-preview" href="/assets/yearcut-studio-010.jpg" aria-label="查看 YearCut 剪辑界面大图">
       <img class="yearcut-screen" src="/assets/yearcut-studio-010.jpg" width="1440" height="900" loading="lazy" alt="YearCut 四季示例，左侧选片，右侧编辑字幕，下方排列镜头">
     </a>
   </div>
+  <section class="yc-next" aria-labelledby="yc-next-title">
+    <h2 id="yc-next-title">试完示例，换成你的一年</h2>
+    <ol>
+      <li><h3>告诉 Agent 从哪里开始</h3><p>“帮我做 2026 年的回顾。请从我指定的文件夹里按月推荐照片，等我确认后再导出。”</p></li>
+      <li><h3>挑出想留下的画面</h3><p>按月选片，拖动镜头，写下地点和当时的故事。连接 Android 手机时，先看缩略图，确认后再下载原图。</p></li>
+      <li><h3>在电脑上导出短片</h3><p>选横版或竖版，先看 360p 小样，再导出 720p 或 1080p MP4。照片和视频在本机处理。</p></li>
+    </ol>
+    <p class="yc-package">亲宝宝导入仍在试验中。上方家庭影片里的地图和生肖动画是单独制作的，当前版本不会自动生成。</p>
+  </section>
   <a href="/#yearcut" class="line">返回个人主页</a>
 </section>
